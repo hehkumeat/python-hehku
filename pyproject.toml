@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hehku"
+dynamic = ["version"]
+description = "Async client of the Hehku public API: Hehku meat thermometers, cooks and alerts."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Hehku" }]
+keywords = ["hehku", "meat thermometer", "home assistant", "bbq", "aiohttp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Home Automation",
+  "Typing :: Typed",
+]
+dependencies = ["aiohttp>=3.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+Homepage = "https://hehku.app"
+Documentation = "https://github.com/hehkumeat/python-hehku#readme"
+Source = "https://github.com/hehkumeat/python-hehku"
+Issues = "https://github.com/hehkumeat/python-hehku/issues"
+
+[tool.hatch.version]
+path = "src/hehku/const.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hehku"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.mypy]
+strict = true
